@@ -1,0 +1,9 @@
+{
+  "service": "apimesh-eu",
+  "module": "eu_upgrade.rate_window",
+  "edition": "eu",
+  "licence": "MIT",
+  "port": 8080,
+  "limit": 100,
+  "window_seconds": 60
+}
