@@ -3,7 +3,7 @@ requires = ["pdm-backend"]
 build-backend = "pdm.backend"
 
 [project]
-name = "fastapi"
+name = "apimesh-eu"
 dynamic = ["version"]
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 readme = "README.md"
@@ -84,7 +84,6 @@ standard = [
     # # Extra Pydantic data types
     "pydantic-extra-types >=2.0.0",
 ]
-
 standard-no-fastapi-cloud-cli = [
     "opentelemetry-sdk>=1.44.0",
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
@@ -105,7 +104,6 @@ standard-no-fastapi-cloud-cli = [
     # # Extra Pydantic data types
     "pydantic-extra-types >=2.0.0",
 ]
-
 all = [
     "opentelemetry-sdk>=1.44.0",
     "opentelemetry-exporter-otlp-proto-http>=1.44.0",
@@ -168,7 +166,7 @@ github-actions = [
     "httpx >=0.27.0,<1.0.0",
     "pydantic >=2.9.0,<3.0.0",
     "pydantic-settings >=2.1.0,<3.0.0",
-    "pygithub >=2.3.0,<3.0.0",
+    "pygithub >=2.3.0",
     "pyyaml >=5.3.1,<7.0.0",
 ]
 tests = [
@@ -312,7 +310,7 @@ ignore = [
 "docs_src/custom_request_and_route/tutorial002.py" = ["B904"]
 "docs_src/custom_request_and_route/tutorial002_non_an.py" = ["B904"]
 "docs_src/custom_response/tutorial007.py" = ["B007"]
-"docs_src/dependencies/tutorial007.py" = ["F821"]
+"docs_src/dependencies/tutorial001.py" = ["F821"]
 "docs_src/dependencies/tutorial008.py" = ["F821"]
 "docs_src/dependencies/tutorial008_non_an.py" = ["F821"]
 "docs_src/dependencies/tutorial008b.py" = ["B904"]
@@ -349,7 +347,6 @@ keep-runtime-typing = true
 extend-exclude = [
     "coverage/",
     "dist/",
-    "docs/de/",
     "docs/en/data/",
     "docs/en/docs/img/",
     "docs/es/",
@@ -401,20 +398,16 @@ exclude = [
     "docs_src/app_testing/tutorial003.py",
     "docs_src/body_multiple_params/",
     "docs_src/body_updates/tutorial002.py",
-    "docs_src/custom_docs_ui/",
-    "docs_src/custom_response/tutorial001.py",
-    "docs_src/custom_response/tutorial001b.py",
+    "docs_src/custom_request_and_route/tutorial002.py",
+    "docs_src/custom_request_and_route/tutorial002_non_an.py",
+    "docs_src/custom_response/tutorial007.py",
+    "docs_src/custom_response/tutorial007.py",
     "docs_src/custom_response/tutorial009c.py",
     "docs_src/dependencies/tutorial007.py",
     "docs_src/dependencies/tutorial008.py",
     "docs_src/dependencies/tutorial008_non_an.py",
     "docs_src/dependencies/tutorial010.py",
-    "docs_src/events/",
-    "docs_src/extending_openapi/tutorial001.py",
-    "docs_src/path_params_numeric_validations/",
-    "docs_src/pydantic_v1_in_v2/tutorial004.py",
-    "docs_src/python_types/tutorial003.py",
-    "docs_src/python_types/tutorial011.py",
+    "docs_src/path_operation_advanced_configuration/tutorial007.py",
     "docs_src/query_params_str_validations/",
     "docs_src/response_model/tutorial006.py",
     "docs_src/security/tutorial003.py",
@@ -423,10 +416,14 @@ exclude = [
     "docs_src/security/tutorial004_non_an.py",
     "docs_src/security/tutorial005.py",
     "docs_src/security/tutorial005_non_an.py",
-    "docs_src/settings/",
-    "docs_src/sql_databases/",
-    "docs_src/using_request_directly/tutorial001.py",
-    "docs_src/wsgi/tutorial001.py",
+    "docs_src/json_base64_bytes/tutorial001.py",
+    "docs_src/stream_json_lines/tutorial001.py",
+    "docs_src/stream_data/tutorial001.py",
+    "docs_src/stream_data/tutorial002.py",
+    "docs_src/server_sent_events/tutorial001.py",
+    # These regression tests intentionally use str/Enum.
+    "tests/test_no_schema_split.py",
+    "tests/test_schema_compat_pydantic_v2.py",
 ]
 
 [tool.ty.terminal]
